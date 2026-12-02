@@ -4,11 +4,11 @@ pipeline {
     }
     parameters {
         string(name:'BASE_URL', defaultValue:'https://restful-booker.herokuapp.com')
-        string(name:'USERNAME', defaultValue:'admin')
+        string(name:'TEST_USERNAME', defaultValue:'admin')
         string(name:'PASSWORD', defaultValue:'password123')
     }
     stages {
-        stage('Connect Git Hub Repo') {
+        stage('Connect GitHub Repository') {
             steps {
                 dir('restful') {
                     git url: 'https://github.com/chopparla-balaji/restful-booker-api-automation',
@@ -23,19 +23,15 @@ pipeline {
                 }
             }
         }
-        stage('Execute restful Automation Test Scripts') {
+        stage('Execute Restful Automation Test Scripts') {
             steps {
                 dir('restful') {
                     withEnv([
                         "BASE_URL=${params.BASE_URL}",
-                        "USERNAME=${params.USERNAME}",
+                        "TEST_USERNAME=${params.TEST_USERNAME}",
                         "PASSWORD=${params.PASSWORD}"
                     ]) {
-                        bat 'pytest -v -s tests/test_create_bookings.py'
-                        bat 'pytest -v -s tests/test_get_bookings.py'
-                        bat 'pytest -v -s tests/test_partial_update_bookings.py'
-                        bat 'pytest -v -s tests/test_update_bookings.py'
-                        bat 'pytest -v -s tests/test_delete_bookings.py'
+                        bat 'pytest -v -s tests/'
                     }
                 }
             }
