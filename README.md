@@ -17,7 +17,7 @@ It automates API test execution using Pytest on a Windows agent.
 
 ## Pipeline Stages
 
-1. **Connect GitHub Repo** – Clones the Restful Booker API Automation Framework from GitHub into the `restful/` directory.
+1. **Connect GitHub Repository** – Clones the Restful Booker API Automation Framework from GitHub into the `restful/` directory.
 2. **Install Packages** – Installs all required Python dependencies from `requirements.txt`.
 3. **Execute Restful Automation Test Scripts** – Runs all Pytest API test cases against the Restful Booker API.
 
